@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+package-lock.json
+
+# build output
+BP/scripts/
+BP/manifest.json
+RP/manifest.json
+BP/pack_icon.png
+RP/pack_icon.png
+RP/textures/*/pack_icon.png
+
+# generated version-local files
+.build/.manifest-version.json
+.build/.uuid.json
+
+# VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
