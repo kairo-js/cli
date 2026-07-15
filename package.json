@@ -1,6 +1,6 @@
 {
   "name": "@kairo-js/cli",
-  "version": "0.1.0",
+  "version": "0.1.0-beta",
   "description": "Official command-line interface for Kairo add-on development and publishing",
   "type": "module",
   "license": "MIT",
@@ -9,14 +9,26 @@
     "url": "git+https://github.com/kairo-js/cli.git"
   },
   "packageManager": "pnpm@10.31.0",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
-  "bin": { "kairo": "./lib/bin.js" },
-  "exports": {
-    ".": { "import": "./lib/index.js", "types": "./lib/index.d.ts" }
+  "bin": {
+    "kairo": "./lib/bin.js"
   },
-  "files": ["lib", "templates", "README.md", "LICENSE"],
+  "exports": {
+    ".": {
+      "import": "./lib/index.js",
+      "types": "./lib/index.d.ts"
+    }
+  },
+  "files": [
+    "lib",
+    "templates",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsup",
     "test": "pnpm run build && node --test test/*.test.mjs",
