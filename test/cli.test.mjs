@@ -16,6 +16,7 @@ function harness() {
     deploy: async (...args) => calls.push(["deploy", ...args]),
     sync: (...args) => { calls.push(["sync", ...args]); return 0; },
     typecheck: (...args) => calls.push(["typecheck", ...args]),
+    publish: async (...args) => calls.push(["publish", ...args]),
   };
   const io = { log: (value) => output.push(value), error: (value) => output.push(value) };
   return { calls, output, tools, io };
@@ -33,10 +34,17 @@ test("sync --check preserves check semantics", async () => {
   assert.deepEqual(h.calls, [["sync", "/addon", { overwrite: false, check: true }]]);
 });
 
-test("publish is explicitly reserved", async () => {
+test("publish delegates with release file and registry", async () => {
+  const h = harness();
+  assert.equal(await runCli(["publish", "--file", "release.zip", "--registry", "http://localhost:3000"], "/addon", h.tools, h.io), 0);
+  assert.deepEqual(h.calls, [["publish", "/addon", { file: "release.zip", registry: "http://localhost:3000" }]]);
+  assert.match(h.output[0], /successfully/);
+});
+
+test("publish requires a release file", async () => {
   const h = harness();
   assert.equal(await runCli(["publish"], "/addon", h.tools, h.io), 1);
-  assert.match(h.output[0], /not available yet/);
+  assert.match(h.output[0], /requires --file/);
   assert.deepEqual(h.calls, []);
 });
 

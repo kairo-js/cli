@@ -21,11 +21,12 @@ kairo typecheck
 kairo bundle
 kairo deploy
 kairo ci-prepare
+kairo publish --file ./dist/my-addon.zip
 ```
 
 The build, manifest, deployment, and project synchronization tools are built directly into this package.
 
-`kairo publish` is reserved for a future release that will authenticate with and publish add-ons to kairojs.com.
+`kairo publish` reads generated metadata from `BP/scripts/properties.js` and uploads the release ZIP and registry manifest. Set `KAIRO_TOKEN` to an API token issued by the Kairo API. Use `KAIRO_REGISTRY_URL` to target a development registry.
 
 ## UUID Policy
 

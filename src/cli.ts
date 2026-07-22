@@ -7,6 +7,7 @@ import {
   sync,
   typecheck,
 } from "./build-tools/index.js";
+import { publish, type PublishOptions } from "./registry/publish.js";
 
 export const CLI_VERSION = "0.1.0";
 
@@ -18,6 +19,7 @@ export interface BuildToolCommands {
   deploy(rootDir: string): Promise<void>;
   sync(rootDir: string, options?: { readonly check?: boolean; readonly overwrite?: boolean }): number;
   typecheck(rootDir: string): void;
+  publish(rootDir: string, options: PublishOptions): Promise<void>;
 }
 
 export interface CliIO {
@@ -25,7 +27,7 @@ export interface CliIO {
   error(message: string): void;
 }
 
-const defaultTools: BuildToolCommands = { build, bundle, ciPrepare, clean, deploy, sync, typecheck };
+const defaultTools: BuildToolCommands = { build, bundle, ciPrepare, clean, deploy, sync, typecheck, publish };
 const defaultIO: CliIO = { log: console.log, error: console.error };
 
 const usage = `Kairo CLI ${CLI_VERSION}
@@ -44,7 +46,11 @@ Development commands:
   ci-prepare    Generate manifests, icons, and language entries
 
 Registry commands:
-  publish       Reserved for publishing to kairojs.com (coming later)
+  publish       Publish a release ZIP to kairojs.com
+
+Publish options:
+  --file <zip>      Release ZIP to upload (required)
+  --registry <url>  Registry base URL (defaults to KAIRO_REGISTRY_URL or kairojs.com)
 
 Global options:
   -h, --help    Show this help
@@ -76,9 +82,20 @@ export async function runCli(
     case "bundle": await tools.bundle(rootDir); return 0;
     case "deploy": await tools.deploy(rootDir); return 0;
     case "ci-prepare": await tools.ciPrepare(rootDir); return 0;
-    case "publish":
-      io.error("kairo publish is reserved for the kairojs.com registry and is not available yet.");
-      return 1;
+    case "publish": {
+      const valueAfter = (name: string) => {
+        const index = rest.indexOf(name);
+        return index >= 0 ? rest[index + 1] : undefined;
+      };
+      const file = valueAfter("--file");
+      if (!file) {
+        io.error("kairo publish requires --file <release.zip>.");
+        return 1;
+      }
+      await tools.publish(rootDir, { file, registry: valueAfter("--registry") });
+      io.log("Release published successfully.");
+      return 0;
+    }
     default:
       io.error(`Unknown command: "${command}"\nRun "kairo --help" to see available commands.`);
       return 1;
