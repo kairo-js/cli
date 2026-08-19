@@ -1,6 +1,6 @@
 {
   "name": "@kairo-js/cli",
-  "version": "0.1.0-beta",
+  "version": "0.1.1-beta",
   "description": "Official command-line interface for Kairo add-on development and publishing",
   "type": "module",
   "license": "MIT",

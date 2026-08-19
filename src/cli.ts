@@ -9,7 +9,7 @@ import {
 } from "./build-tools/index.js";
 import { publish, type PublishOptions } from "./registry/publish.js";
 
-export const CLI_VERSION = "0.1.0";
+export const CLI_VERSION = "0.1.1-beta";
 
 export interface BuildToolCommands {
   build(rootDir: string, options?: { readonly ci?: boolean }): Promise<void>;
