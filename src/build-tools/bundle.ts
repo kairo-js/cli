@@ -1,5 +1,6 @@
 import esbuild from "esbuild";
 import { isSourceDevMode, resolveBuildConfig } from "./config.js";
+import { formatGeneratedScripts } from "./format.js";
 
 export async function bundle(rootDir: string): Promise<void> {
     const config = resolveBuildConfig(rootDir);
@@ -14,6 +15,8 @@ export async function bundle(rootDir: string): Promise<void> {
         target: "es2020",
         outdir: "BP/scripts",
         sourcemap: false,
+        minify: true,
+        legalComments: "none",
         mainFields: config.mainFields,
         external: config.external,
         plugins: devMode
@@ -30,4 +33,6 @@ export async function bundle(rootDir: string): Promise<void> {
                 },
             ],
     });
+
+    await formatGeneratedScripts(rootDir);
 }
